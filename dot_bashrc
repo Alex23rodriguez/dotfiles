@@ -11,3 +11,27 @@ source ~/.local/share/omarchy/default/bash/rc
 #
 # Make an alias for invoking commands you use constantly
 # alias p='python'
+
+# functions
+
+# yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
+# aliases
+alias vsource='source venv/bin/activate'
+alias .vsource='source .venv/bin/activate'
+alias lg='lazygit'
+
+
+# added by uv
+. "$HOME/.local/share/../bin/env"
+. "/home/alex/.local/share/bob/env/env.sh"
+
+# bob nvim manager
+. "/home/alex/.local/share/bob/env/env.sh"
